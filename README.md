@@ -2,50 +2,61 @@
 
 ![Banner](banner.png)
 
-This is a cursor theme for Linux and Windows that brings the default
-Android cursor set to your desktop, freshly extracted from AOSP source
-code and faithfully converted to sharp, scalable, multi-platform cursors,
-available in virtually all sizes and colors[\*](#building--customization).
+This is a cursor theme for Linux and Windows, converted from the cursor vector
+assets found in the Android Open Source Project source code. It is customizable and scalable.
 
 ## Installation
 
+### Linux
 On KDE, go to System Settings > Colors & Themes > Cursors > Get New...
 and search for "AOSP Cursors" then click Install. It should be available
 in the Cursors page now, select it and press Apply.
 
-You can also download the latest `-linux.tar.xz` file from releases or from the
-OpenDesktop store (https://www.opendesktop.org/p/2361737) then load it into
-your desktop environment's cursor configuration page, you can alternatively
-extract the archive into `~/.icons/`.
+On other environments, you can download the latest `-linux.tar.xz` file from
+[Releases](../../releases) or from [OpenDesktop](https://www.opendesktop.org/p/2361737)
+and extract it into `~/.icons/` or `~/.local/share/icons/`, then follow your environment's
+documentation on how to apply cursor themes.
 
-On Windows, download the latest `-windows.zip` file from releases,
-extract it, right click `install.inf` and select "Install".
+### Windows
+Download the latest `-windows.zip` file from [Releases](../../releases), extract it, then
+right click `install.inf` and select "Install".
 
-## Building & Customization
+## Building
 
-You need the following dependencies to build this theme from source:
+You need the following dependencies to run the conversion and build script:
 - `bun` for the JavaScript runtime
 - `kcursorgen` (part of the `breeze` package) for SVG to XCursor conversion
-  - OR [this script](https://github.com/jinliu/svg-cursor/tree/main/svg-theme-to-xcursor)
 - `xcursorgen` (from `xorg-xcursorgen`), required by `kcursorgen`
 - GNU `tar` for Linux packaging
 - optionally `win2xcur` (from pip) for building a windows theme
 - optionally `zip` for Windows packaging
 
-After cloning the repo, run `bun install` to install the npm dependencies.
+After cloning the repo, install the npm dependencies:
+```bash
+bun install
+```
 
-Once everything is ready you can run `bun run build_theme.js` to build
-the theme, it should be ready as a `.tar.xz` file in the `output` directory.
+To build for Linux:
+```bash
+bun run build_theme.js
+```
 
-To build the theme for Windows, run `BUILD_WINDOWS=true bun run build_theme.js`.
+To build for Windows:
+```bash
+BUILD_WINDOWS=true bun run build_theme.js
+```
 
-> [!IMPORTANT]
+It should be ready as an archive file in the `output` directory.
+
+> [!NOTE]
 > Please note that building a Windows theme directly on Windows still requires
 > getting xcursorgen to work, you may want to try WSL or another Linux
 > environment of some sort.
 
-You can further customize the theme by editing `color_map.json` for stroke/fill
-color substitution, and the configuration variables at the top of `build_theme.js`
+## Customization
+
+You can further customize the theme by editing `color_map.json` to change
+stroke/fill colors, and the constant declarations at the top of `build_theme.js`
 for controlling available sizes and shadow parameters. Make sure to rebuild after
 making your desired changes.
 
@@ -54,13 +65,10 @@ follow the same format, please open an issue if that doesn't work.
 
 ## Licenses & Attribution
 
-The distributed theme is modified from original AOSP assets, with the changes
-being converting the VectorDrawables to SVGs, XCursors, and .ani/.cur files, in
-addition to extending the design with drop shadows.
-
-Android assets included in this project are property of their
-respective owners and are distributed under the Apache 2.0 license,
-the full license text can be found in the `NOTICE` file.
+Android assets included in this repo and theme output are property of their
+respective owners and are distributed under the Apache 2.0 license, with
+modifications including converting to other formats and embedding drop shadows.
+The full license text can be found in the `NOTICE` file.
 
 Other code in this project is property of @Tech-Tac and is licensed under
 the GPLv3, the full license text can be found in the `LICENSE` file.
